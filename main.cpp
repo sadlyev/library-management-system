@@ -41,7 +41,11 @@ struct Publicant {
     int publicant_id;
     string publicant_name;  
     string city;
-    vector <int> b;              
+    vector <int> b; 
+    
+    void setName(string name) {
+        this->publicant_name = name;
+    }
 };
 
 class Book {
@@ -1499,14 +1503,7 @@ void editBook() {
 
             for (int i = 0; i < publicants.size(); i++) {
                 if (toLower(publicants[i].publicant_name) == toLower(oldName)) {
-                    for (int j = 0; j < publicants[i].b.size();) {
-                        if (publicants[i].b[j] == book_id) {
-                            publicants[i].b.erase(publicants[i].b.begin() + j);
-                        }
-                        else {
-                            j++;
-                        }
-                    }
+                    publicants[i].setName(name);
                 }
             }
 
