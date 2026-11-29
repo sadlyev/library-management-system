@@ -1,4 +1,4 @@
-1|The Silent Stage|Rustam|Sadiyev|Drama|Publicant 1|5
+1|The Silent Stage|Asilbek|Sadiyev|Drama|Publicant 1|5
 2|Dragon of the North|Aziz|Yanvarov|Fantasy|Publicant 2|3
 3|Learning C++|Dilnoza|Karimova|Computer|Publicant 3|8
 4|A Brief History|Jasur|Tursunov|History|Publicant 1|4

@@ -1388,14 +1388,7 @@ void editBook() {
                 if (toLower(authors[i].author_name) == toLower(oldFirst) &&
                     toLower(authors[i].author_surname) == toLower(oldLast)) {
 
-                    for (int j = 0; j < authors[i].b.size();) {
-                        if (authors[i].b[j] == book_id) {
-                            authors[i].b.erase(authors[i].b.begin() + j);
-                        }
-                        else {
-                            j++;
-                        }
-                    }
+                    authors[i].setName(name);
                 }
             }
 
@@ -1451,15 +1444,8 @@ void editBook() {
             for (int i = 0; i < authors.size(); i++) {
                 if (toLower(authors[i].author_name) == toLower(oldFirst) &&
                     toLower(authors[i].author_surname) == toLower(oldLast)) {
-
-                    for (int j = 0; j < authors[i].b.size();) {
-                        if (authors[i].b[j] == book_id) {
-                            authors[i].b.erase(authors[i].b.begin() + j);
-                        }
-                        else {
-                            j++;
-                        }
-                    }
+                        authors[i].setName(surname);
+                    
                 }
             }
 
