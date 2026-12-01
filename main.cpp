@@ -524,7 +524,7 @@ void loadAll() {
 }
 
 
-// main part
+// main
 void displayMainPanel() {
 
     int command;
@@ -1822,7 +1822,7 @@ void returnBook() {
 
 void manageSearch() {
     int command;
-    cout << endl << "SEARCH MANAGER" << endl
+    cout << endl << "SEARCH" << endl
     << "Search authors: 1" << endl
     << "Search books: 2" << endl
     << "Search publicant: 3" << endl
@@ -1903,7 +1903,7 @@ void searchAuthor() {
         }
     }
 
-    displayAdminPanel();
+    manageSearch();
     return;
 }
 
@@ -1932,7 +1932,7 @@ void searchBook(){
         }
     }
 
-    displayAdminPanel();
+    manageSearch();
     return;
 }
 
