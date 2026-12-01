@@ -7,23 +7,28 @@
 #include <ctime>
 using namespace std;
 
+// concept of structure
 struct Date {
     int year;
     int month;
     int day;
 };
 
+// concept of class
 class FirstAuthor {
     public :
         int author_id;
 };
-
+// concept of inheritance
 class Author: public FirstAuthor {
+    // 
     public: 
         string author_name;
         string author_surname;
         vector <int> b; 
         
+
+        // concept of memeber function
         void setName(string name){
             author_name = name;
         }
@@ -38,6 +43,7 @@ class Author: public FirstAuthor {
 };
 
 struct Publicant {
+    // concepts of variables
     int publicant_id;
     string publicant_name;  
     string city;
@@ -94,6 +100,7 @@ class Borrowed_book {
     Date time;
 
     public :
+    // concept of constructor
         Borrowed_book(int id, bool taken, int quan, Date d) {
             this->book_id = id;
             this->is_taken = taken;
@@ -230,7 +237,14 @@ void studentIssuedBooks(); // done
 void showBooksStudent();
 void showBooks();  // done
 
+// by proffessor's allowance  just concept of usage of array as i prefered to use vectors troughout the project
 
+void handlearray() {
+    int a[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    for (int i = 0; i < 10;i++){
+        cout << a[i] <<  endl;
+    }
+}
 
 // HELPFULL
 string toLower(string a) {
@@ -271,7 +285,7 @@ string intsToString(const vector<int>& v) {
     return s;
 }
 
-vector<int> stringToInts(const string& s) {
+vector<int>stringToInts(const string& s) {
     vector<int> v;
     stringstream ss(s);
     string part;
@@ -281,6 +295,8 @@ vector<int> stringToInts(const string& s) {
     return v;
 }
 
+
+// bellow functions that help to save and load data from files and into files when changed
 void saveBooks() {
     ofstream out("books.txt");
     if (!out) {
@@ -305,7 +321,7 @@ void loadBooks() {
     ifstream in("books.txt");
     if (!in) return;   
 
-    vector<Book> loaded;
+    vector<Book>loaded;
     string line;
 
     while (getline(in, line)) {
@@ -355,7 +371,7 @@ void loadAuthors() {
     ifstream in(AUTHORS_FILE);
     if (!in) return;
 
-    vector<Author> loaded;
+    vector<Author>loaded;
     string line;
     while (getline(in, line)) {
         if (line.empty()) continue;
@@ -497,6 +513,7 @@ void loadRequested() {
     requested = loaded;
 }
 
+// function to call all
 void loadAll() {
     loadBooks();
     loadAuthors();
@@ -507,7 +524,7 @@ void loadAll() {
 }
 
 
-
+// main part
 void displayMainPanel() {
 
     int command;
