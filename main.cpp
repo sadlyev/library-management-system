@@ -160,7 +160,7 @@ const string REQUESTED_FILE  = "requested.txt";
 // HELPFUL FUNCTIONS
 
 // helps to turn all characters of string to lowercase
-string toLower(); //  done
+string toLower(string a); //  done
 int readInt(); // done
 void loadAuthors(); // done
 void loadPublicants(); // done
@@ -169,6 +169,8 @@ void loadCategory(); // done
 void loadRequested();  // done
 void saveRequested(); // done
 void loadAll(); // done
+void saveBooks(); // done
+void loadBooks(); // done
 
 
 
@@ -195,7 +197,7 @@ void showCategory(); // done
 void manageAuthors(); // done
 void deleteAuthor(); // done
 void addAuthor(); // done
-void editAuthor(); // not done
+void editAuthor(); // done
 void showAuthor(); // done
 
 
@@ -237,14 +239,73 @@ void studentIssuedBooks(); // done
 void showBooksStudent();
 void showBooks();  // done
 
-// by proffessor's allowance  just concept of usage of array as i prefered to use vectors troughout the project
 
+// CODE INSIDE FUNCTIONS TO SHOW UNDERSTAND OF CONCEPTS, THEY WERENT USED IN THE PROGRAM ITSELF AS WERENT MUCH NECESSARY BUT PROFFESOR STILL ASKED TO INCLUDE TO SHOW THAT I UNDERSTAND THESE CONCEPTS
+
+
+// start here
+
+//  usage of array as i prefered to use vectors troughout the project
 void handlearray() {
     int a[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     for (int i = 0; i < 10;i++){
         cout << a[i] <<  endl;
     }
 }
+// destructors, polymorphism
+class ConceptOfClassA {
+    public:
+
+        ConceptOfClassA() {
+            cout << "Constructor:ConceptOfClassA Object created" << endl;
+        }
+
+        virtual ~ConceptOfClassA() {
+            cout << "Destructor: ConceptOfClassA cleaned up" <<  endl;
+        }
+
+        virtual void display() {
+            cout << "im ConceptOfClassA" << endl;
+        }
+};
+
+class ConceptOfClassB: public ConceptOfClassA {
+    public:
+    ~ConceptOfClassB () {
+        cout << "Destructor: ConceptOfClassB cleaned" <<  endl;
+
+    }
+
+    void display() override {
+        cout << "im ConceptOfClassB" <<  endl;
+    }
+};
+
+// ConceptOfClassA* p = new ConceptOfClassB();
+// p->display();   "im ConceptOfClassB"
+// delete p;  first destructor of ConceptOfClassB and then ConceptOfClassA
+
+// unions
+
+union ConceptOfUnion {
+    int nm;
+};
+// ConceptOfUnion b;
+// c.nm = 22;
+// cout << c.nm << endl;
+// enumeration
+
+enum ConceptOfEnum {active, off, sleep};
+// ConceptOfEnum a = active;
+// if (a == active){cout << "a is active";};
+
+
+// end here
+
+
+
+
+
 
 // HELPFULL
 string toLower(string a) {
@@ -544,6 +605,7 @@ void displayMainPanel() {
         default : 
             cout  << "command not found" << endl;
             displayMainPanel();
+            return;
     }
 
 };
@@ -595,6 +657,7 @@ void displayAdminPanel(){
         default: 
             cout << endl << "UNKNOWN COMMAND" << endl;
             displayAdminPanel();
+            return;
     }
 
     
@@ -627,6 +690,7 @@ void displayStudentPanel(){
         default: 
             cout << "UKNOWN COMMAND" << endl;
             displayStudentPanel();
+            return;
     }
 };
 
